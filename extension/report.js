@@ -207,7 +207,7 @@ const LexReport = (() => {
     const also = f.also.length ? `<div class="also">Also matches: ${f.also.map((a) => esc(a.name)).join(", ")}</div>` : "";
     const india = f.jurisdiction === "IN" ? `<span class="tag">India rule</span>` : "";
     return `
-      <article class="card ${LEVEL_CLASS[f.level]}" data-id="${f.id}" tabindex="0" role="button" aria-label="${f.level} risk: ${esc(f.risk_name)}, ${esc(f.label)}. Press Enter to show it in the document.">
+      <article class="card ${LEVEL_CLASS[f.level]}" data-id="${f.id}" tabindex="0" role="button" aria-label="${f.level} risk: ${esc(f.risk_name)}, ${esc(f.label)}. It says: ${esc(f.text.length > 120 ? `${f.text.slice(0, 120).trim()}…` : f.text.replace(/[.\s]+$/, "") + ".")} Press Enter to show it in the document.">
         <header><span class="badge ${LEVEL_CLASS[f.level]}">${f.level}</span><span class="cname">${esc(f.risk_name)}</span><span class="clabel">${esc(f.label)}</span>${india}</header>
         <blockquote class="clause" aria-label="The exact sentence from the document">${esc(f.text)}</blockquote>
         <p class="gist">${esc(plain(f.reason))}</p>

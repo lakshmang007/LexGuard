@@ -89,9 +89,9 @@ The report shows this same table under **How was this score worked out?**
 
 ## 4. Why it can't make things up
 
-- **The quoted sentence is real.** Every flag's `text` is a slice of the input at its recorded start and end positions. Nothing is generated, and the page highlight uses the same positions.
+- **The quoted sentence is real.** Every flag's `text` is a slice of the cleaned document at its recorded start and end positions; nothing is generated. The checker's document view highlights those exact positions, and on a web page the extension finds that same sentence in the page's text.
 - **The quote sits next to the explanation.** Each risk card shows the document's own words first, then the plain-words explanation and the question to ask, so a reader can check every claim in place.
-- **The explanations are fixed per rule** and reviewed in `docs/RULES.md`; the score is arithmetic you can redo by hand.
+- **The explanations are fixed per rule** and listed in `docs/RULES.md`; the score is arithmetic you can redo by hand.
 
 What it can still get wrong: it misses risks phrased in ways no rule expects (about a quarter of unfair website clauses), and it only checks English documents.
 

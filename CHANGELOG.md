@@ -4,7 +4,7 @@ All notable changes to LEXGUARD. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 ### Changed
-- Every risk card now shows the document's exact sentence next to the explanation (it was hidden under "See details").
+- Every risk card now shows the document's exact sentence next to the explanation (it was hidden under "See details"). Long sentences show 4 lines until you click the card, and screen readers read the start of the sentence with the card.
 ### Added
 - `docs/HOW_IT_WORKS.md`: how a PDF is read, the rules used instead of an AI prompt (and what the first Gemini version sent), and how the score is decided, with a worked example.
 
