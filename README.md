@@ -6,7 +6,7 @@
 
 It runs entirely in your browser. There is no server to set up, no account, no AI model and no upload.
 
-*Team Root Coders (Shiva Kumar, Lavanya, Madhu S, Lakshman G) · HACKNOVA-26 (ANVESHANA-26)*
+*Team Root Coders (Shiva Kumar, Lavanya, Madhu S, Lakshman G)*
 
 > A review aid, not legal advice. All sample documents in this repo are synthetic: no real people or contracts.
 
