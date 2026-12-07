@@ -4,3 +4,4 @@ __pycache__/
 .DS_Store
 web/_tmp/
 dist/
+models/*/data/

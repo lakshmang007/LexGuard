@@ -193,7 +193,7 @@ const LexReport = (() => {
         <div class="score ${LEVEL_CLASS[o.level]}" style="--p:${o.score}" data-score="${o.score}" role="img" aria-label="Risk score ${o.score} out of 100, ${o.level.toLowerCase()} risk"><span class="num">${o.score}</span><span class="of">/100</span><span class="lvl">${o.level} risk</span></div>
         <div class="meta">
           <div class="verdict">${esc(verdict(r))}</div>
-          <div class="ai-note">${esc(r.doc_type.label)} · ${r.clause_count} sentences checked · offline rules only</div>
+          <div class="ai-note">${esc(r.doc_type.label)} · ${r.clause_count} sentences checked · ${r.ai_layer && r.ai_layer.used ? "offline rules + on-device AI hints" : "offline rules only"}</div>
           ${scoreDetails(r)}
         </div>
       </div>

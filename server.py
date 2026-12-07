@@ -26,7 +26,7 @@ import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from engine import analyze
+from engine import ai_layer, analyze
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
@@ -171,7 +171,7 @@ class Handler(BaseHTTPRequestHandler):
         if p.startswith("/extension/"):
             return self._static(EXTENSION, p[11:])
         if p == "/health":
-            return self._send(200, {"ok": True, "engine": "rules", "version": VERSION})
+            return self._send(200, {"ok": True, "engine": "rules", "version": VERSION, "ai": ai_layer.available()})
         if p == "/samples":
             return self._send(200, sorted(f.name for f in SAMPLES.glob("*.txt")))
         if p.startswith("/samples/"):

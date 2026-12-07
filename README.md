@@ -4,7 +4,7 @@
 
 **See the risky sentence before you sign.** LEXGUARD is a Chrome extension (plus an optional local web app) that checks offer letters, quotations, ticket terms and online policies sentence by sentence. It shows you which sentences put **you** at risk, explains each in plain words, and tells you what to ask before you sign.
 
-It runs entirely in your browser. There is no server to set up, no account, no AI model and no upload.
+It runs entirely in your browser. There is no server to set up, no account, no AI model and no upload. (The optional local web app can add AI hints from two small language models that also run on your own computer; see [AI layer](#ai-layer-optional).)
 
 *By Lakshman G*
 
@@ -103,7 +103,7 @@ Open http://127.0.0.1:8787. The demo signup page is at http://127.0.0.1:8787/web
 |---|---|---|
 | First command-line argument, e.g. `python server.py 9000` | `8787` | Port |
 | `PORT` environment variable | `8787` | Port, if no argument is given |
-| `LEXGUARD_AI_ENDPOINT` environment variable | unset | Placeholder for a future optional AI layer. `engine/ai_layer.py` is a stub: setting this changes nothing today |
+| `LEXGUARD_SLM` environment variable | unset | Path to the `slm` program. When set (and the models in `models/` are trained), the web app's **AI layer** box can be ticked. See [AI layer](#ai-layer-optional) |
 
 The server is meant for local development only:
 - It listens on `127.0.0.1` and answers only requests addressed to `127.0.0.1:<port>` or `localhost:<port>` (others get 403), and it sends no CORS headers, so other websites can't read from it.
@@ -111,6 +111,19 @@ The server is meant for local development only:
 - Request bodies over 10 MB get 413; bad input gets 400 with a short message, and error details go to the terminal only.
 
 See the [security audit](docs/audits/security-audit-2026-11-19.md) before exposing it anywhere.
+
+### AI layer (optional)
+
+The rules find the risks they were written for. The AI layer looks at every sentence no rule flagged and asks two small language models how surprising it is: `models/fair_lm` learned the fair sentences of the UNFAIR-ToS training split, `models/unfair_lm` the unfair ones. A sentence much less surprising to the unfair model reads like an unfair clause, so it gets a **LOW** card, "Reads like an unfair clause (AI hint)". Hints never change the score, and the Defender's decisions stand.
+
+Both models were trained from scratch with **slm**, the author's small-language-model engine (Rust, no ML libraries). Its source is private, so the program is not in this repo; the trained models (about 1.8 MB each) and their settings are. Nothing leaves your computer: `slm` runs as a local program.
+
+```powershell
+$env:LEXGUARD_SLM = "C:\path\to\slm.exe"   # bash: export LEXGUARD_SLM=/path/to/slm
+python server.py                            # then tick "AI layer" and check a document
+```
+
+To rebuild the models: `python tools/make_clause_data.py`, `slm train models/fair_lm`, `slm train models/unfair_lm`, then `python -m eval.ai_layer_eval --split validation --choose` to pick the threshold. Results are below and in [`eval/results_ai_layer.md`](eval/results_ai_layer.md). The browser extension does not have the AI layer.
 
 ## Testing
 
@@ -128,6 +141,7 @@ It syncs the extension copies, checks they match their sources, then runs:
 | Parity | `python -m eval.parity_check` | Python engine == browser engine on 2,895 documents and sentences |
 | Chat | `node eval/chat_test.js` | 65 chatbot tests: intents, escaping, planted markup, non-English reports |
 | Server | `python -m eval.server_test` | 18 checks on the local server: path tricks, Host check, size limits, errors |
+| AI layer | `python -m eval.ai_layer_test` | 14 checks on the optional AI layer with `slm` replaced by fixed scores: off by default, threshold, flag shape, score unchanged, slm failures |
 
 GitHub Actions runs it on Ubuntu and Windows with Python 3.9 and 3.13 on every push and pull request ([`.github/workflows/test.yml`](.github/workflows/test.yml)).
 
@@ -135,6 +149,7 @@ The accuracy numbers below come from a separate, slower command:
 
 ```bash
 python -m eval.public_datasets --split test   # UNFAIR-ToS + CUAD held-out results; rewrites eval/results_public.*
+python -m eval.ai_layer_eval --split test     # AI layer held-out results (needs LEXGUARD_SLM); rewrites eval/results_ai_layer.*
 ```
 
 ### Results
@@ -144,9 +159,10 @@ python -m eval.public_datasets --split test   # UNFAIR-ToS + CUAD held-out resul
 | Synthetic samples (29 planted risks) | 100% caught, 0% clean clauses marked HIGH |
 | **UNFAIR-ToS** (1,607 held-out sentences from 50 websites) | **74.4%** of unfair sentences caught, 56.4% precision, 3.0% of fair sentences marked HIGH |
 | **CUAD** (255 held-out contracts, 941 clauses, 7 categories) | **59%** caught (from 21%) |
+| **AI layer** (optional; same 1,607 UNFAIR-ToS test sentences) | Unfair sentences flagged **74.4% → 89.0%**: it caught 25 of the 44 the rules missed. Fair sentences flagged 6.9% → 11.6%. 27% of its hints were truly unfair, so they are shown as LOW and never change the score |
 | Real terms pages | GitHub 84, Flipkart 68, Zomato 65, Razorpay 59, Netflix 56, Spotify 45 |
 
-The rules were tuned only on the training data, and the reported numbers come from data they were never tuned on. Full tables are in [`eval/results_public.md`](eval/results_public.md); dataset sources and licences are in [`datasets/README.md`](datasets/README.md).
+The rules were tuned only on the training data, and the reported numbers come from data they were never tuned on. The AI layer's models learned from the training split, its threshold was chosen on the validation split, and it was scored once on the test split ([`eval/results_ai_layer.md`](eval/results_ai_layer.md)). Full tables are in [`eval/results_public.md`](eval/results_public.md); dataset sources and licences are in [`datasets/README.md`](datasets/README.md).
 
 ## Project layout
 
@@ -158,8 +174,9 @@ server.py    local web app server (standard library)
 samples/     synthetic test documents and planted-risk labels
 demo/        demo kit: sample .txt/.pdf files, demo signup page, HOW_TO_DEMO.txt, demo and install videos
 datasets/    UNFAIR-ToS and CUAD (CC BY 4.0)
-eval/        benchmark, dataset evaluation, parity check, chat and server tests, results
-tools/       run_all_tests.py, make_release.py, sync_extension.py, make_demo_kit.py, make_rules_doc.py
+eval/        benchmark, dataset evaluation, AI layer evaluation, parity check, chat, server and AI layer tests, results
+models/      the AI layer's two slm models (fair_lm, unfair_lm) and its threshold (ai_layer.json)
+tools/       run_all_tests.py, make_release.py, sync_extension.py, make_demo_kit.py, make_rules_doc.py, make_clause_data.py
 docs/        architecture, rule reference, audit reports
 ```
 
@@ -178,7 +195,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Before opening a pull request, run `pyth
 
 ## AI disclosure
 
-The app itself uses **no AI model or AI service**. Claude (Anthropic) helped plan the project and write its code, rules, synthetic samples and documentation; the author reviews, tests and extends it.
+The extension and the rule engine use **no AI model or AI service**. The optional AI layer of the local web app uses two small language models trained from scratch with slm, which run on your own computer; no AI service is called. Claude (Anthropic) helped plan the project and write its code, rules, synthetic samples and documentation; the author reviews, tests and extends it.
 
 ## Licence
 

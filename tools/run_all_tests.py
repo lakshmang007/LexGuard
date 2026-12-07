@@ -58,6 +58,7 @@ def main():
         ("Sync extension copies", [py, str(ROOT / "tools" / "sync_extension.py")], "--no-sync given" if args.no_sync else None),
         ("Extension copies match", copies_match, None),
         ("Benchmark targets", [py, "-m", "eval.benchmark"], None),
+        ("AI layer test", [py, "-m", "eval.ai_layer_test"], None),
         ("Parity Python == JS", [py, "-m", "eval.parity_check"], no_node),
         ("Chat test", [node, str(ROOT / "eval" / "chat_test.js")], no_node),
         ("Server test", [py, "-m", "eval.server_test"],

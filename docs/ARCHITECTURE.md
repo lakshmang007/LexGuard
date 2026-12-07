@@ -1,6 +1,6 @@
 # Architecture
 
-LEXGUARD reads a document, finds the sentences that put the reader at risk, and explains them. Everything described here runs on fixed rules: there is no AI model and no network call.
+LEXGUARD reads a document, finds the sentences that put the reader at risk, and explains them. Everything described here runs on fixed rules: there is no AI model and no network call. The one exception is the optional AI layer of the local web app (`engine/ai_layer.py`), which adds LOW hints from two small language models running on the same computer; see the README.
 
 ## Components
 

@@ -125,3 +125,13 @@ $("copy").addEventListener("click", async () => {
 });
 
 loadSamples();
+
+// The AI layer needs the slm program on this computer; the server says whether it is set up.
+(async () => {
+  try {
+    const health = await (await fetch("/health")).json();
+    if (!health.ai) return;
+    $("ai").disabled = false;
+    $("ai").parentElement.lastChild.textContent = " AI layer (slm, on this computer)";
+  } catch { /* the rules work without it */ }
+})();

@@ -97,7 +97,7 @@ What it can still get wrong: it misses risks phrased in ways no rule expects (ab
 
 ## Questions to expect
 
-**"Is it AI?"** Not this version. It's a rule-based pipeline of four steps. The first version used Gemini; it was replaced so the document never leaves the browser and every result can be explained and repeated.
+**"Is it AI?"** The core is not: it's a rule-based pipeline of four steps. The first version used Gemini; it was replaced so the document never leaves the browser and every result can be explained and repeated. The local web app has an optional AI layer: two small language models, trained from scratch and run on the same computer, give LOW "read this carefully" hints on sentences no rule flagged. They never change the score.
 
 **"How do you know it works?"** On public datasets the rules were never tuned on: 74.4% of unfair clauses caught on LexGLUE UNFAIR-ToS (1,607 held-out sentences from 50 websites), 59% on CUAD contracts, and only 3.0% of fair sentences marked HIGH. Run `python -m eval.public_datasets --split test`.
 

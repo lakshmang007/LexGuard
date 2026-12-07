@@ -3,10 +3,13 @@
 All notable changes to LEXGUARD. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow `extension/manifest.json`.
 
 ## [Unreleased]
+### Added
+- **Optional AI layer for the local web app** (`engine/ai_layer.py`, off by default). Two small language models trained from scratch with slm (`models/fair_lm` on fair UNFAIR-ToS training sentences, `models/unfair_lm` on unfair ones) score each sentence no rule flagged; a sentence much less surprising to the unfair model gets a LOW "Reads like an unfair clause (AI hint)" card. Hints never change the score, the Defender's decisions stand, and slm runs on the same computer. Set `LEXGUARD_SLM` to the slm program; `/health` reports `ai`, and the web page enables its AI layer box. Replaces the `LEXGUARD_AI_ENDPOINT` placeholder.
+- On the 1,607 held-out UNFAIR-ToS test sentences, the AI layer raises the share of unfair sentences flagged from 74.4% to 89.0% (25 of the 44 the rules missed) and fair sentences flagged from 6.9% to 11.6%; 27% of its hints are truly unfair. Margin AUC 0.946. Surprise to the fair model alone scored AUC 0.48, so a single "unusual text" model was dropped for the two-model comparison (`eval/results_ai_layer.md`).
+- `tools/make_clause_data.py` (the models' training text), `eval/ai_layer_eval.py` (threshold on validation, held-out test run) and `eval/ai_layer_test.py` (14 checks with slm replaced by fixed scores, now part of `tools/run_all_tests.py`).
+- `docs/HOW_IT_WORKS.md`: how a PDF is read, the rules used instead of an AI prompt (and what the first Gemini version sent), and how the score is decided, with a worked example.
 ### Changed
 - Every risk card now shows the document's exact sentence next to the explanation (it was hidden under "See details"). Long sentences show 4 lines until you click the card, and screen readers read the start of the sentence with the card.
-### Added
-- `docs/HOW_IT_WORKS.md`: how a PDF is read, the rules used instead of an AI prompt (and what the first Gemini version sent), and how the score is decided, with a worked example.
 
 ## [0.7.0] - 2026-11-23
 ### Added

@@ -1,0 +1,23 @@
+{
+  "dataset": "LexGLUE UNFAIR-ToS",
+  "split": "test",
+  "sentences": 1607,
+  "unfair_sentences": 172,
+  "auc_margin": 0.946,
+  "auc_fair_surprise_only": 0.482,
+  "at_threshold": {
+    "threshold": -0.1816,
+    "ai_hints": 93,
+    "ai_hints_truly_unfair": 25,
+    "ai_precision": 0.269,
+    "rule_misses": 44,
+    "rule_misses_caught_by_ai": 25,
+    "share_of_rule_misses_caught": 0.568,
+    "recall_rules": 0.744,
+    "recall_rules_plus_ai": 0.89,
+    "fair_flagged_rules": 0.069,
+    "fair_flagged_rules_plus_ai": 0.116,
+    "rule_clean_fair_given_hint": 0.051
+  },
+  "ms_per_sentence": 16.3
+}
