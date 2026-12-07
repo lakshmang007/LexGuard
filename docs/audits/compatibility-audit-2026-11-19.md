@@ -5,7 +5,7 @@
 ## Summary
 LEXGUARD works in Chromium at every width from 400 px (side panel) to 1920 px, in light and dark mode, and its scripts run on Windows with Python 3.13 and Node 22. The biggest risk is not a device but a **language**: documents in Hindi, Kannada or other non-Latin scripts produce 0 sentences and a misleading "No serious risks found / LOW" verdict. The extension also does not declare the Chrome version it needs (116+).
 
-**Targets.** Declared in the README: Chrome, Edge and Brave (desktop) for the extension; Python 3.9+ for the optional web app. Assumed: Windows 10/11 (the team's machines); side-panel widths 320–600 px; light and dark mode; English documents.
+**Targets.** Declared in the README: Chrome, Edge and Brave (desktop) for the extension; Python 3.9+ for the optional web app. Assumed: Windows 10/11 (the author's machines); side-panel widths 320–600 px; light and dark mode; English documents.
 
 ## Compatibility matrix
 | Target | Status | How verified | Issues |

@@ -6,7 +6,7 @@
 
 It runs entirely in your browser. There is no server to set up, no account, no AI model and no upload.
 
-*Team Root Coders (Shiva Kumar, Lavanya, Madhu S, Lakshman G)*
+*By Lakshman G*
 
 > A review aid, not legal advice. All sample documents in this repo are synthetic: no real people or contracts.
 
@@ -178,10 +178,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Before opening a pull request, run `pyth
 
 ## AI disclosure
 
-The app itself uses **no AI model or AI service**. Claude (Anthropic) helped plan the project and write its code, rules, synthetic samples and documentation; the team reviews, tests and extends it.
+The app itself uses **no AI model or AI service**. Claude (Anthropic) helped plan the project and write its code, rules, synthetic samples and documentation; the author reviews, tests and extends it.
 
 ## Licence
 
-[MIT](LICENSE) © 2026 Team Root Coders. Third-party parts keep their own licences:
+[MIT](LICENSE) © 2026 Lakshman G. Third-party parts keep their own licences:
 - `extension/vendor/pdf.min.js` and `pdf.worker.min.js`: Mozilla pdf.js 3.11.174, Apache License 2.0 ([`extension/vendor/LICENSE-pdfjs.txt`](extension/vendor/LICENSE-pdfjs.txt)).
 - `datasets/`: CC BY 4.0, with attribution in [`datasets/README.md`](datasets/README.md).

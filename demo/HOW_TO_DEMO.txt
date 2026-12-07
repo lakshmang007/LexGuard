@@ -1,5 +1,5 @@
-LEXGUARD DEMO GUIDE  (Team Root Coders)
-=======================================
+LEXGUARD DEMO GUIDE
+===================
 
 All sample documents in this folder are SYNTHETIC: no real company, person or contract.
 

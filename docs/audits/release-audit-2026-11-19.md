@@ -67,7 +67,7 @@
 
 ### Build & release
 
-- **[MEDIUM] No licence.** The repo is public with no `LICENSE`, so others legally may not reuse it, and judges and contributors cannot tell the terms. Bundled third-party code is fine: pdf.js (Apache-2.0, licence included) and the datasets (CC BY 4.0, attributed in `datasets/README.md`). **Fix:** add `LICENSE` (MIT or Apache-2.0 fit) and state the team's choice in the README.
+- **[MEDIUM] No licence.** The repo is public with no `LICENSE`, so others legally may not reuse it, and judges and contributors cannot tell the terms. Bundled third-party code is fine: pdf.js (Apache-2.0, licence included) and the datasets (CC BY 4.0, attributed in `datasets/README.md`). **Fix:** add `LICENSE` (MIT or Apache-2.0 fit) and state the choice in the README.
 - **[LOW] No `requirements.txt`:** `pypdf` is optional and unpinned (see security report). Add `requirements.txt` with `pypdf>=6.0`.
 - **[LOW] Versions disagree:** the extension is `0.5.1` (manifest), but the server's `/health` reports `"version": "0.1"`, and there is no changelog. Add `CHANGELOG.md` and read the version from one place.
 - **[LOW] Repo housekeeping:** the GitHub repo now answers as `lakshmang007/LexGuard` (pushes print "This repository moved"); update the remote URL. `lexguard_001` is still on GitHub until the owner deletes it.
